@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Старт обучения: что сделать по шагам</title>
+<style>
+:root{color-scheme:light dark;
+--bg1:light-dark(#efdedd,#1d1517);--bg2:light-dark(#f7e7d8,#241a16);
+--card:light-dark(#fff,#2a2123);--soft:light-dark(#f7f4f3,#332829);--line:light-dark(#efe9e7,#3b2f30);
+--ink:light-dark(#1f1a1b,#f6efec);--mut:light-dark(#857c7a,#b3a6a3);
+--acc:#ff6a4d;--acc2:light-dark(#fff0ec,#4a2a24);--accInk:light-dark(#d9461f,#ff8a70)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:linear-gradient(160deg,var(--bg1),var(--bg2));background-attachment:fixed;color:var(--ink);
+ font:500 16px/1.6 Manrope,"Segoe UI",system-ui,-apple-system,sans-serif}
+a{color:var(--accInk);font-weight:600}
+a:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:4px}
+h1,h2,h3{margin:0;line-height:1.2;font-weight:700}
+.wrap{max-width:880px;margin:0 auto;padding:clamp(16px,4vw,48px) 16px 48px;display:grid;gap:16px}
+.hero{padding:clamp(24px,4vw,36px);background:linear-gradient(135deg,#ffb48a,#f08aa0);color:#2a1414;border-radius:24px}
+.hero h1{font-size:clamp(28px,4.4vw,42px)}
+.hero p{margin:12px 0 0;max-width:64ch}
+.hero a{color:#2a1414}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.facts div{background:rgba(255,255,255,.6);border-radius:12px;padding:10px 14px}
+.facts b{display:block;font-size:17px}.facts span{font-size:14px}
+.card{background:var(--card);border-radius:20px;padding:clamp(18px,3vw,28px);box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.rule{border-left:6px solid var(--acc)}
+.rule h2{font-size:20px;margin-bottom:6px}.rule p{margin:0}
+ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:s}
+ol.steps>li{background:var(--card);border-radius:20px;padding:clamp(18px,3vw,26px);display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+ol.steps>li::before{counter-increment:s;content:counter(s);width:44px;height:44px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-weight:700;font-size:18px}
+ol.steps>li.pri::before{background:var(--acc);color:#fff}
+.steps h2{font-size:19px;margin-bottom:6px}
+.steps p{margin:0 0 10px}
+.steps p:last-child{margin-bottom:0}
+.steps ul{margin:0 0 10px;padding-left:20px}
+.say{display:block;background:var(--acc2);border-radius:12px;padding:10px 14px;margin:0 0 10px;font-weight:600}
+.say::before{content:"Напиши Codex: ";color:var(--mut);font-weight:500}
+pre{margin:0 0 10px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;overflow-x:auto;font:500 14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+code{font:500 .92em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--soft);padding:1px 6px;border-radius:6px}
+pre code{background:none;padding:0}
+.ok{color:var(--mut);font-size:15px}
+.ok b{color:var(--ink)}
+.foot{color:var(--mut);font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<header class="hero">
+ <h1>Старт обучения: что сделать по шагам</h1>
+ <p>Дима, привет! Здесь короткий маршрут: от настройки до первого сданного задания. Всё остальное (трекер, воркшоп, план и ролики) лежит в нашем общем приватном репозитории, доступ к нему есть только у нас двоих.</p>
+ <div class="facts">
+  <div><b>17 декабря</b><span>воркшоп по настройке</span></div>
+  <div><b>2 месяца</b><span>программа</span></div>
+  <div><b>GitHub + Codex</b><span>где работаем</span></div>
+ </div>
+</header>
+
+<section class="card rule">
+ <h2>Главное правило</h2>
+ <p>В трекер попадают только описания словами и ссылки. Никаких скриншотов, макетов и материалов компании.</p>
+</section>
+
+<ol class="steps">
+
+ <li class="pri">
+  <div>
+   <h2>Открой наш репозиторий</h2>
+   <p>Вот он: <a href="https://github.com/vberestova95-alt/ai-mentoring-dima">github.com/vberestova95-alt/ai-mentoring-dima</a>. Ещё его можно найти на главной github.com, в списке слева. Страница откроется, только если ты вошёл в GitHub.</p>
+   <p class="ok">В профиле во вкладке «Репозитории» его не будет: там показываются только репозитории, которые принадлежат тебе.</p>
+  </div>
+ </li>
+
+ <li>
+  <div>
+   <h2>Проверь доступ</h2>
+   <p>Открой по очереди:</p>
+   <ul>
+    <li><a href="https://github.com">github.com</a></li>
+    <li>Codex (приложение, терминал или редактор кода, как тебе удобнее)</li>
+    <li><a href="https://www.figma.com">figma.com</a></li>
+   </ul>
+   <p class="ok"><b>Если что-то не открывается,</b> напиши мне. Без Codex тоже можно работать: всё делается через сайт GitHub или GitHub Desktop, подробно описано в шаге 0а воркшопа.</p>
+  </div>
+ </li>
+
+ <li>
+  <div>
+   <h2>Поставь Node.js</h2>
+   <p>Нужна версия 22 или новее: <a href="https://nodejs.org">nodejs.org</a>. Чтобы проверить версию, выполни в терминале:</p>
+   <pre><code>node -v</code></pre>
+   <p class="ok"><b>Получится:</b> версия <code>v22</code> или выше.</p>
+  </div>
+ </li>
+
+ <li>
+  <div>
+   <h2>Скачай репозиторий к себе на компьютер</h2>
+   <span class="say">«склонируй репозиторий https://github.com/vberestova95-alt/ai-mentoring-dima и поставь зависимости»</span>
+   <p>Или сам, в терминале:</p>
+   <pre><code>git clone https://github.com/vberestova95-alt/ai-mentoring-dima.git
+cd ai-mentoring-dima
+npm ci</code></pre>
+   <p class="ok"><b>Получится:</b> на компьютере появится папка <code>ai-mentoring-dima</code>. Дальше работай в Codex из неё.</p>
+  </div>
+ </li>
+
+ <li class="pri">
+  <div>
+   <h2>Открой трекер</h2>
+   <span class="say">«обнови репозиторий и открой трекер»</span>
+   <p>Или в терминале, в папке репозитория:</p>
+   <pre><code>npm run open</code></pre>
+   <p>Команда скачает свежие изменения, соберёт трекер и откроет его в браузере. Ролики играют прямо в нём. Делай так каждый раз, когда хочешь увидеть новое.</p>
+   <p class="ok"><b>Если команда остановилась,</b> значит, у тебя есть несохранённые правки. Она подскажет, что делать.</p>
+  </div>
+ </li>
+
+ <li>
+  <div>
+   <h2>Пройди воркшоп</h2>
+   <p>В трекере открой вкладку «Воркшоп». Ещё её можно прочитать на GitHub: файл <a href="https://github.com/vberestova95-alt/ai-mentoring-dima/blob/main/program/workshop.md">program/workshop.md</a>.</p>
+   <p>Там 9 шагов, у каждого три части: «Сделай», «Что получится», «Если не получилось». Что не получится, разберём вместе 17 декабря.</p>
+  </div>
+ </li>
+
+ <li class="pri">
+  <div>
+   <h2>Сдай первое задание</h2>
+   <span class="say">«сдай задание 0.1»</span>
+   <p>Codex сам создаст файл с описанием работы, проверит формат и покажет его тебе. После твоего «да» он откроет PR, то есть отправит работу на ревью.</p>
+   <p class="ok"><b>Дальше:</b> я оставлю комментарии в PR. Если нужна доработка, поправь и снова напиши Codex. Когда я сливаю PR, задание принято.</p>
+  </div>
+ </li>
+
+ <li>
+  <div>
+   <h2>Задай вопрос</h2>
+   <span class="say">«задай вопрос ментору: …»</span>
+   <p>Вопрос попадёт в общий список. Я отвечу сама или вместе с нейросетью, а ответ появится в трекере во вкладке «Вопросы».</p>
+  </div>
+ </li>
+
+ <li>
+  <div>
+   <h2>Попроси встречу, когда нужно</h2>
+   <span class="say">«попроси встречу с ментором, тема: …»</span>
+   <p>Ещё можно на GitHub: вкладка <b>Issues</b> → <b>New issue</b> → «Попросить встречу». Фиксированного расписания нет, встречу назначаешь ты, когда сочтёшь нужным.</p>
+  </div>
+ </li>
+
+ <li>
+  <div>
+   <h2>Улучшай трекер</h2>
+   <p>Трекер — наш общий полигон. Есть идея, как сделать его удобнее? Поставь задачу Codex: он сделает правку в отдельной ветке и откроет PR. Правила для Codex лежат в файле <code>AGENTS.md</code>, он прочитает его сам.</p>
+  </div>
+ </li>
+
+</ol>
+
+<section class="card">
+ <h2 style="font-size:20px;margin-bottom:6px">Застрял?</h2>
+ <p style="margin:0">Пиши мне. Если что-то непонятно в трекере, задай вопрос через Codex, как в шаге 8.</p>
+</section>
+
+<p class="foot">Ролики, план и задания лежат в приватном репозитории. Эта страница — только маршрут.</p>
+</main>
+</body>
+</html>
