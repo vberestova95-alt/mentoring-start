@@ -46,6 +46,31 @@ pre code{background:none;padding:0}
 .opt h3{font-size:16px;margin-bottom:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .opt p{font-size:15px}
 .tag{font-size:12px;font-weight:700;background:var(--acc);color:#fff;border-radius:999px;padding:2px 8px}
+.mock{margin:4px 0 12px;border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:0 20px 50px -30px rgba(120,60,40,.45);font-size:13px;line-height:1.4}
+.mk-top{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.mk-logo{width:22px;height:22px;border-radius:50%;background:var(--acc);display:grid;place-items:center;color:#fff;font-size:12px;flex:none}
+.mk-crumb{flex:1 1 160px;color:var(--mut)}.mk-crumb b{color:var(--ink);font-weight:600}
+.mk-pill{background:var(--acc2);color:var(--accInk);font-weight:600;border-radius:8px;padding:4px 8px;font-size:12px}
+.mk-body{display:grid;grid-template-columns:34px 150px minmax(0,1fr);background:light-dark(#faf7f6,#211a1b)}
+.mk-rail{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 0;background:var(--card)}
+.mk-rail i{width:14px;height:14px;border-radius:4px;background:var(--soft);display:block}
+.mk-rail i.on{background:var(--acc)}
+.mk-side{margin:8px 0 8px 8px;background:var(--card);border-radius:10px;padding:8px 6px;display:grid;gap:2px;align-content:start}
+.mk-side small{color:var(--mut);font-size:11px;padding:2px 6px}
+.mk-clip{display:flex;gap:6px;align-items:center;padding:5px 6px;border-radius:7px}
+.mk-clip span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk-clip em{font-style:normal;font-size:10px;background:var(--soft);border-radius:999px;padding:1px 6px}
+.mk-clip.on{background:var(--acc2)}
+.mk-main{padding:8px;display:grid;gap:8px;align-content:start}
+.mk-card{background:var(--card);border-radius:10px;padding:8px}
+.mk-card b{font-size:14px}
+.mk-player{aspect-ratio:16/9;border-radius:8px;background:linear-gradient(135deg,#f3a35c,#c98aa8);display:grid;place-items:center;margin-top:6px}
+.mk-player span{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.85);display:grid;place-items:center;color:#c9452a;font-size:16px}
+.mk-btns{display:flex;gap:6px;margin-top:6px}.mk-btns span{border:1px solid var(--line);border-radius:7px;padding:3px 8px}
+.mk-btns span.go{margin-left:auto;background:var(--acc);color:#fff;border-color:var(--acc)}
+.mk-take{background:var(--soft);border-radius:7px;padding:5px 8px;margin-top:5px}
+.mk-cap{color:var(--mut);font-size:14px;margin:0 0 10px}
+@media(max-width:560px){.mk-body{grid-template-columns:minmax(0,1fr)}.mk-rail{flex-direction:row;justify-content:center;padding:6px}.mk-side{margin:0 8px 8px;order:3}}
 .ok{color:var(--mut);font-size:15px}
 .ok b{color:var(--ink)}
 .foot{color:var(--mut);font-size:14px;text-align:center}
@@ -206,6 +231,30 @@ npm ci</code></pre>
    <p>Или в терминале, в папке репозитория:</p>
    <pre><code>npm run open</code></pre>
    <p>Команда скачает свежие изменения, соберёт трекер и откроет его в браузере. Ролики играют прямо в нём. Делай так каждый раз, когда хочешь увидеть новое.</p>
+   <div class="mock" role="img" aria-label="Пример трекера: слева разделы и список роликов, справа плеер, описание ролика и главные мысли">
+    <div class="mk-top"><span class="mk-logo">✦</span><span class="mk-crumb">Нейросети в дизайн-процессе / <b>Видео</b></span><span class="mk-pill">17 декабря · воркшоп</span></div>
+    <div class="mk-body">
+     <div class="mk-rail"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+     <div class="mk-side">
+      <small>Запись 1</small>
+      <div class="mk-clip on"><span>Правка на сайте двумя строками</span><em>5:19</em></div>
+      <div class="mk-clip"><span>Рабочая среда: всё в одном окне</span><em>1:14</em></div>
+      <div class="mk-clip"><span>Описываю задачу и вводные</span><em>9:47</em></div>
+      <div class="mk-clip"><span>Запускаю команду агентов</span><em>5:01</em></div>
+      <small>Запись 3</small>
+      <div class="mk-clip"><span>Работаю в двух окнах</span><em>скоро</em></div>
+     </div>
+     <div class="mk-main">
+      <div class="mk-card"><b>1. Правка на сайте двумя строками</b>
+       <div class="mk-player"><span>▶</span></div>
+       <div class="mk-btns"><span>‹ Предыдущий</span><span>План</span><span class="go">Следующий ›</span></div></div>
+      <div class="mk-card"><span style="color:var(--mut)">Главное</span>
+       <div class="mk-take">☆ Задача может быть короткой, если контекст уже лежит в проекте.</div>
+       <div class="mk-take">☆ Поставь задачу и занимайся своим — тебе остаётся проверить результат.</div></div>
+     </div>
+    </div>
+   </div>
+   <p class="mk-cap">Так выглядит вкладка «Видео». Слева — разделы трекера: «План программы», «Как работаем», «Воркшоп», «Модули и задания», «Вопросы», «Встречи». Это упрощённый пример, у тебя будет настоящий трекер с роликами.</p>
    <p class="ok"><b>Если команда остановилась,</b> значит, у тебя есть несохранённые правки. Она подскажет, что делать.</p>
   </div>
  </li>
