@@ -41,6 +41,11 @@ ol.steps>li.pri::before{background:var(--acc);color:#fff}
 pre{margin:0 0 10px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;overflow-x:auto;font:500 14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 code{font:500 .92em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--soft);padding:1px 6px;border-radius:6px}
 pre code{background:none;padding:0}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin:0 0 10px}
+.opt{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px}
+.opt h3{font-size:16px;margin-bottom:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.opt p{font-size:15px}
+.tag{font-size:12px;font-weight:700;background:var(--acc);color:#fff;border-radius:999px;padding:2px 8px}
 .ok{color:var(--mut);font-size:15px}
 .ok b{color:var(--ink)}
 .foot{color:var(--mut);font-size:14px;text-align:center}
@@ -77,34 +82,120 @@ pre code{background:none;padding:0}
  <li>
   <div>
    <h2>Проверь доступ</h2>
-   <p>Открой по очереди:</p>
+   <p>Открой по очереди и проверь, что везде получается войти:</p>
    <ul>
-    <li><a href="https://github.com">github.com</a></li>
-    <li>Codex (приложение, терминал или редактор кода, как тебе удобнее)</li>
-    <li><a href="https://www.figma.com">figma.com</a></li>
+    <li><a href="https://github.com">github.com</a>: твой аккаунт GitHub;</li>
+    <li><a href="https://chatgpt.com">chatgpt.com</a>: аккаунт ChatGPT, в тарифе которого есть Codex;</li>
+    <li><a href="https://www.figma.com">figma.com</a>: аккаунт Figma с доступом к библиотеке Алиаса.</li>
    </ul>
+   <p>Заодно узнай, какой у тебя тариф ChatGPT: от него зависит, сколько запросов к Codex у тебя есть. Тариф и расход видны на странице <a href="https://chatgpt.com/settings/usage">chatgpt.com/settings/usage</a>.</p>
    <p class="ok"><b>Если что-то не открывается,</b> напиши мне. Без Codex тоже можно работать: всё делается через сайт GitHub или GitHub Desktop, подробно описано в шаге 0а воркшопа.</p>
   </div>
  </li>
 
  <li>
   <div>
-   <h2>Поставь Node.js</h2>
-   <p>Нужна версия 22 или новее: <a href="https://nodejs.org">nodejs.org</a>. Чтобы проверить версию, выполни в терминале:</p>
-   <pre><code>node -v</code></pre>
-   <p class="ok"><b>Получится:</b> версия <code>v22</code> или выше.</p>
+   <h2>Поставь git и Node.js</h2>
+   <p>Это две программы, которые нужны трекеру и Codex:</p>
+   <ul>
+    <li><b>git</b> скачивает репозиторий и отправляет твои изменения: <a href="https://git-scm.com/downloads">git-scm.com/downloads</a>. На Mac его часто уже установил Xcode.</li>
+    <li><b>Node.js</b> версии 22 или новее собирает трекер и проверяет формат заданий: <a href="https://nodejs.org">nodejs.org</a>, кнопка LTS.</li>
+   </ul>
+   <p>Проверь в терминале (на Mac — «Терминал», на Windows — PowerShell):</p>
+   <pre><code>git --version
+node -v</code></pre>
+   <p class="ok"><b>Получится:</b> git покажет свою версию, Node.js — <code>v22</code> или выше.</p>
   </div>
  </li>
 
  <li>
   <div>
-   <h2>Скачай репозиторий к себе на компьютер</h2>
-   <span class="say">«склонируй репозиторий https://github.com/vberestova95-alt/ai-mentoring-dima и поставь зависимости»</span>
-   <p>Или сам, в терминале:</p>
+   <h2>Войди в GitHub на компьютере</h2>
+   <p>Чтобы Codex мог отправлять твои работы на ревью, git на компьютере должен знать твой аккаунт GitHub. Выбери один способ:</p>
+   <ul>
+    <li><b>Проще:</b> поставь <a href="https://desktop.github.com">GitHub Desktop</a> и войди в нём своим аккаунтом. После этого git на компьютере сам будет входить в GitHub.</li>
+    <li><b>Через терминал:</b> поставь <a href="https://cli.github.com">GitHub CLI</a> и выполни команду ниже. Выбери GitHub.com → HTTPS → «Login with a web browser».</li>
+   </ul>
+   <pre><code>gh auth login</code></pre>
+   <p class="ok"><b>Если git позже попросит пароль или напишет «Authentication failed»,</b> значит, вход не сохранился. Пришли мне текст ошибки, разберём.</p>
+  </div>
+ </li>
+
+ <li class="pri">
+  <div>
+   <h2>Установи Codex</h2>
+   <p>У Codex три варианта, все работают с одним аккаунтом ChatGPT. Выбери один, позже можно поменять: настройки у них общие.</p>
+   <div class="opts">
+    <section class="opt">
+     <h3>Приложение <span class="tag">советую</span></h3>
+     <p>Если ты не работаешь в терминале. Чаты и проекты, Figma подключается в один клик.</p>
+     <p>Скачай со страницы <a href="https://learn.chatgpt.com/docs/app">learn.chatgpt.com/docs/app</a>, установи и войди аккаунтом ChatGPT.</p>
+    </section>
+    <section class="opt">
+     <h3>Терминал (CLI)</h3>
+     <p>Если терминал привычен. Здесь удобно выбирать модель и следить за расходом лимита.</p>
+     <pre><code>npm install -g @openai/codex
+codex</code></pre>
+     <p>При первом запуске выбери «Sign in with ChatGPT».</p>
+    </section>
+    <section class="opt">
+     <h3>Редактор кода</h3>
+     <p>Если ты работаешь в VS Code или Cursor. Поставь расширение Codex из магазина расширений и войди аккаунтом ChatGPT.</p>
+     <p>Инструкция: <a href="https://learn.chatgpt.com/docs/ide">learn.chatgpt.com/docs/ide</a>.</p>
+    </section>
+   </div>
+   <p class="ok"><b>Получится:</b> Codex открылся, ты вошёл, и можно писать ему задачи. <b>Не получается за 10 минут?</b> Возьми другой вариант, а в первом разберёмся на воркшопе.</p>
+  </div>
+ </li>
+
+ <li>
+  <div>
+   <h2>Открой наш репозиторий в Codex</h2>
+   <p>Сначала скачай репозиторий к себе на компьютер. В терминале:</p>
    <pre><code>git clone https://github.com/vberestova95-alt/ai-mentoring-dima.git
 cd ai-mentoring-dima
 npm ci</code></pre>
-   <p class="ok"><b>Получится:</b> на компьютере появится папка <code>ai-mentoring-dima</code>. Дальше работай в Codex из неё.</p>
+   <p>Ещё это можно сделать в GitHub Desktop: File → Clone repository → <code>ai-mentoring-dima</code>.</p>
+   <p>Потом открой папку <code>ai-mentoring-dima</code> в Codex:</p>
+   <ul>
+    <li><b>в приложении</b> — выбери эту папку как проект;</li>
+    <li><b>в терминале</b> — запусти <code>codex</code>, находясь в этой папке;</li>
+    <li><b>в редакторе</b> — открой папку через File → Open Folder.</li>
+   </ul>
+   <p>Проверь, что Codex понял правила репозитория:</p>
+   <span class="say">«прочитай AGENTS.md и коротко расскажи, как в этом репозитории сдавать задания»</span>
+   <p class="ok"><b>Получится:</b> Codex перескажет правила. Главные: всё меняется только через PR, твои ветки называются <code>mentee/&lt;номер&gt;-&lt;коротко&gt;</code>, один PR — одно изменение. <b>Если пишет, что репозиторий не найден,</b> проверь, что ты принял приглашение (шаг 1).</p>
+   <p class="ok"><b>Нужно ли «подключать» Codex к GitHub?</b> Для работы на компьютере — нет: Codex работает с папкой репозитория, а отправляет изменения через git, в который ты вошёл на шаге 4. Подключить GitHub в самом Codex (на <a href="https://chatgpt.com/codex">chatgpt.com/codex</a>) нужно, только если захочешь облачные задачи, которые работают, пока компьютер выключен. Для старта это необязательно.</p>
+  </div>
+ </li>
+
+ <li>
+  <div>
+   <h2>Выбери модель и следи за лимитом</h2>
+   <p>Правило экономии: бери самую лёгкую модель и самый низкий уровень рассуждений, которых хватает для задачи. Так быстрее и меньше тратится лимит.</p>
+   <ul>
+    <li><b>Low</b> — чёткие мелкие правки: поменять текст, цвет, заполнить файл задания;</li>
+    <li><b>Medium</b> — доработать то, что уже есть;</li>
+    <li><b>Extra high</b> — большие задачи из многих шагов.</li>
+   </ul>
+   <p>В терминале модель и уровень меняет команда <code>/model</code>, расход показывает <code>/status</code>, а <code>/compact</code> сжимает длинный чат, чтобы не тратить лимит. В приложении расход виден на <a href="https://chatgpt.com/settings/usage">chatgpt.com/settings/usage</a>.</p>
+   <p class="ok">Сдавая задание, пиши, какой моделью и на каком уровне работал. Так мы вместе поймём, на чём можно экономить.</p>
+  </div>
+ </li>
+
+ <li>
+  <div>
+   <h2>Подключи Figma к Codex</h2>
+   <p>Подключение Figma (MCP-сервер) даёт Codex читать макеты, компоненты и переменные, а при нужном доступе — собирать макеты прямо в Figma.</p>
+   <ul>
+    <li><b>Приложение:</b> Plugins (слева вверху) → «+» у Figma → Install Figma → разреши доступ к аккаунту Figma.</li>
+    <li><b>Терминал:</b> выполни команду ниже, потом войди в Figma, когда попросит.</li>
+    <li><b>Редактор кода:</b> настройки общие с приложением и терминалом, подключи одним из способов выше.</li>
+   </ul>
+   <pre><code>codex mcp add figma --url https://mcp.figma.com/mcp</code></pre>
+   <p>Потом узнай свой доступ в Figma (seat):</p>
+   <span class="say">«вызови whoami Figma и назови мой план и seat»</span>
+   <p class="ok"><b>Что значит ответ.</b> Full seat: Codex может собирать макеты в Figma. Dev: только читает. View или Collab: читает, но всего 20 раз в месяц, на практику не хватит. Если seat не Full, ничего страшного: попроси админа Figma в компании и пока практикуйся на трекере. <b>Figma не подключается?</b> Переходи дальше, подключим вместе на воркшопе.</p>
   </div>
  </li>
 
@@ -163,7 +254,7 @@ npm ci</code></pre>
 
 <section class="card">
  <h2 style="font-size:20px;margin-bottom:6px">Застрял?</h2>
- <p style="margin:0">Пиши мне. Если что-то непонятно в трекере, задай вопрос через Codex, как в шаге 8.</p>
+ <p style="margin:0">Пиши мне. Если что-то непонятно в трекере, задай вопрос через Codex, как в шаге 12.</p>
 </section>
 
 <p class="foot">Ролики, план и задания лежат в приватном репозитории. Эта страница — только маршрут.</p>
